@@ -598,3 +598,58 @@
       /* ─── Back to top ─── */
       document.getElementById("backTop").onclick = () =>
         window.scrollTo({ top: 0, behavior: "smooth" });
+
+      /* ─── CV Preview Dialog ─── */
+      const cvDialog = document.getElementById("cvDialog");
+      const cvFrame = document.getElementById("cvFrame");
+      const loadCvPreview = () => {
+        if (cvFrame && !cvFrame.getAttribute("src") && cvFrame.dataset.src) {
+          cvFrame.setAttribute("src", cvFrame.dataset.src);
+        }
+      };
+
+      if (cvDialog) {
+        cvDialog.addEventListener("toggle", () => {
+          if (cvDialog.open) loadCvPreview();
+        });
+
+        if (!("commandForElement" in HTMLButtonElement.prototype)) {
+          document
+            .querySelectorAll('[command="show-modal"][commandfor="cvDialog"]')
+            .forEach((trigger) => {
+              trigger.addEventListener("click", () => {
+                loadCvPreview();
+                cvDialog.showModal();
+              });
+            });
+          const closeCvBtn = document.getElementById("closeCvBtn");
+          if (closeCvBtn) {
+            closeCvBtn.addEventListener("click", () => cvDialog.close());
+          }
+        } else {
+          document
+            .querySelectorAll('[command="show-modal"][commandfor="cvDialog"]')
+            .forEach((trigger) => {
+              trigger.addEventListener("click", loadCvPreview);
+            });
+        }
+
+        if (!("closedBy" in HTMLDialogElement.prototype)) {
+          const isOutsideDialog = (e) => {
+            const r = cvDialog.getBoundingClientRect();
+            return (
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom
+            );
+          };
+          let pressedOutside = false;
+          cvDialog.addEventListener("pointerdown", (e) => {
+            pressedOutside = isOutsideDialog(e);
+          });
+          cvDialog.addEventListener("pointerup", (e) => {
+            if (pressedOutside && isOutsideDialog(e)) cvDialog.close();
+          });
+        }
+      }

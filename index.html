@@ -38,13 +38,15 @@
         <button class="n-theme" id="themeBtn">
           <i class="fa fa-moon" id="themeIco"></i>
         </button>
-        <a
-          href="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf"
-          download="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf"
+        <button
+          type="button"
           class="n-resume"
+          id="openCvBtn"
+          command="show-modal"
+          commandfor="cvDialog"
         >
-          <i class="fa fa-download"></i> Resume
-        </a>
+          <i class="fa fa-file-pdf"></i> Resume
+        </button>
         <button class="n-burger" id="burger">
           <span></span><span></span><span></span>
         </button>
@@ -57,6 +59,15 @@
       <a href="#experience" class="dr">Experience</a>
       <a href="#projects" class="dr">Projects</a>
       <a href="#contact" class="dr">Contact</a>
+      <button
+        type="button"
+        class="dr dr-cv"
+        id="drawerCvBtn"
+        command="show-modal"
+        commandfor="cvDialog"
+      >
+        <i class="fa fa-file-pdf"></i> Resume / CV
+      </button>
     </div>
 
     <!-- HERO -->
@@ -82,6 +93,15 @@
           <a href="#projects" class="btn-primary"
             >View My Work <i class="fa fa-arrow-right"></i
           ></a>
+          <button
+            type="button"
+            class="btn-outline"
+            id="heroCvBtn"
+            command="show-modal"
+            commandfor="cvDialog"
+          >
+            <i class="fa fa-eye"></i> Preview CV
+          </button>
           <a href="#contact" class="btn-outline"
             >Get in Touch <i class="fa fa-envelope"></i
           ></a>
@@ -399,6 +419,70 @@
         <i class="fa fa-arrow-up"></i>
       </button>
     </footer>
+
+    <!-- CV PREVIEW DIALOG -->
+    <dialog id="cvDialog" closedby="any" aria-labelledby="cvDialogTitle">
+      <div class="cv-dlg-hd">
+        <div class="cv-dlg-title-wrap">
+          <i class="fa fa-file-pdf cv-dlg-ico"></i>
+          <h1 id="cvDialogTitle" class="cv-dlg-title">
+            MD Shahbaj Jamil — CV
+          </h1>
+        </div>
+        <div class="cv-dlg-actions">
+          <a
+            href="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf"
+            download="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf"
+            class="cv-dl-btn"
+          >
+            <i class="fa fa-download"></i> Download PDF
+          </a>
+          <a
+            href="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf"
+            target="_blank"
+            rel="noopener"
+            class="cv-icon-btn"
+            aria-label="Open CV in new tab"
+            title="Open in new tab"
+          >
+            <i class="fa fa-external-link-alt"></i>
+          </a>
+          <button
+            type="button"
+            class="cv-icon-btn cv-close-btn"
+            id="closeCvBtn"
+            command="close"
+            commandfor="cvDialog"
+            aria-label="Close CV preview"
+            autofocus
+          >
+            <i class="fa fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="cv-dlg-body">
+        <iframe
+          id="cvFrame"
+          title="MD Shahbaj Jamil CV Preview"
+          data-src="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf#view=FitH"
+        ></iframe>
+        <div class="cv-dlg-fallback">
+          <span>Preview not loading on your browser?</span>
+          <a
+            href="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf"
+            target="_blank"
+            rel="noopener"
+            >Open PDF</a
+          >
+          <span>or</span>
+          <a
+            href="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf"
+            download="MD Shahbaj Jamil - Senior Flutter Developer CV.pdf"
+            >Download CV</a
+          >
+        </div>
+      </div>
+    </dialog>
 
     <!-- link script -->
     <script src="./script/script.js"></script>
