@@ -1322,3 +1322,162 @@
           grid-template-columns: 1fr;
         }
       }
+
+      /* ═══════════════════════════════════════
+   CV PREVIEW DIALOG
+═══════════════════════════════════════ */
+      button.n-resume,
+      button.btn-outline {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .dr-cv {
+        background: none;
+        border: none;
+        font-family: inherit;
+        color: var(--accent);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      #cvDialog {
+        margin: auto;
+        width: min(94vw, 960px);
+        height: min(90vh, 880px);
+        max-width: 94vw;
+        max-height: 90vh;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+        padding: 0;
+        overflow: hidden;
+      }
+      #cvDialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      #cvDialog:modal {
+        overscroll-behavior: contain;
+      }
+      #cvDialog::backdrop {
+        background: rgba(10, 10, 10, 0.65);
+        backdrop-filter: blur(4px);
+        overflow: hidden;
+        overscroll-behavior: contain;
+      }
+      .cv-dlg-hd {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        flex-shrink: 0;
+      }
+      .cv-dlg-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-width: 0;
+      }
+      .cv-dlg-ico {
+        color: var(--accent);
+        font-size: 1.1rem;
+      }
+      .cv-dlg-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cv-dlg-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+      .cv-dl-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.5rem 0.95rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: opacity 0.2s, transform 0.2s;
+      }
+      .cv-dl-btn:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
+      .cv-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        color: var(--text);
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: border-color 0.2s, color 0.2s;
+      }
+      .cv-icon-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .cv-dlg-body {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg2);
+      }
+      #cvFrame {
+        width: 100%;
+        flex: 1;
+        border: none;
+        background: #fff;
+      }
+      .cv-dlg-fallback {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        padding: 0.55rem 1rem;
+        font-size: 0.8rem;
+        color: var(--text2);
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+      }
+      .cv-dlg-fallback a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: underline;
+      }
+      @media (max-width: 600px) {
+        #cvDialog {
+          width: 96vw;
+          height: 88vh;
+          border-radius: 12px;
+        }
+        .cv-dlg-hd {
+          padding: 0.75rem 0.9rem;
+        }
+        .cv-dl-btn span,
+        .cv-dlg-title {
+          font-size: 0.85rem;
+        }
+      }
